@@ -9,6 +9,13 @@ while True:
         break
     elif user_input == "gerar":
         while True:
+            nome_composto_input = input("Deseja um nome composto? (sim/não): ").lower().strip()
+            if nome_composto_input in ("sim", "não", "nao"):
+                nome_composto = nome_composto_input == "sim"
+                break
+            print("Responda 'sim' ou 'não'.")
+
+        while True:
             try:
                 quantidade_particulas = int(input("Quantas partículas deseja pegar? "))
             except ValueError:
@@ -44,7 +51,12 @@ while True:
         particulas_selecionadas = [selecao[0] for selecao in selecoes]
         significados_selecionados = [selecao[1] for selecao in selecoes]
 
-        nome_gerado = "".join(particulas_selecionadas).capitalize()
+        if nome_composto:
+            nome_gerado = " ".join(
+                particula.capitalize() for particula in particulas_selecionadas
+            )
+        else:
+            nome_gerado = "".join(particulas_selecionadas).capitalize()
         print(f"Nome gerado: {nome_gerado}")
         print("Significados das partículas:")
         for particula, significado in zip(particulas_selecionadas, significados_selecionados):
